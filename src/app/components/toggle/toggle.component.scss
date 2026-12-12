@@ -1,0 +1,25 @@
+.tg {
+  width: 26px;
+  height: 14px;
+  border-radius: 999px;
+  background: #d4d4da;
+  position: relative;
+  transition: 0.15s;
+  flex-shrink: 0;
+}
+.tg span {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  transition: 0.15s;
+}
+.tg--on {
+  background: var(--c-green);
+}
+.tg--on span {
+  left: 14px;
+}

@@ -1,0 +1,10 @@
+<div class="sel" [class.sel--sm]="compact()" [class.sel--invalid]="invalid()">
+  @if (icon()) { <app-icon [name]="icon()" [size]="13" /> }
+  <select [id]="inputId()" [disabled]="isDisabled()" (change)="onSelect($event)" (blur)="onTouched()" [attr.aria-label]="ariaLabel() || placeholder()">
+    <option value="" [disabled]="!clearable()" [selected]="!value()">{{ placeholder() }}</option>
+    @for (o of options(); track o) {
+      <option [value]="o" [selected]="o === value()">{{ o }}</option>
+    }
+  </select>
+  <app-icon class="sel__chev" name="chevronDown" [size]="14" />
+</div>

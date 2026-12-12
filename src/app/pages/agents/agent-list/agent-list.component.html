@@ -1,0 +1,47 @@
+<app-topbar [title]="'labels.aiAgent' | t" [subtitle]="'labels.aiAgentSubtitle' | t" />
+
+<div class="bar">
+  <div class="tabs" role="tablist">
+    @for (t of tabs; track t) { <button role="tab" [class.is-active]="tab() === t" (click)="tab.set(t)">{{ t }}</button> }
+  </div>
+  <a class="btn btn--dark" routerLink="/agents/create"><app-icon name="plus" [size]="13" />{{ 'buttons.createAgent' | t }}</a>
+</div>
+
+<section class="card list">
+  <!-- #region Filters -->
+  <header>
+    <h2>{{ 'labels.agentList' | t }}</h2>
+    <div class="filters">
+      <label class="search"><app-icon name="search" [size]="14" />
+        <input type="search" [placeholder]="'labels.searchAgents' | t" [value]="query()" (input)="query.set($any($event.target).value)" aria-label="Search agents" />
+      </label>
+      <app-select [compact]="true" icon="filter" [placeholder]="'labels.industry' | t" [clearable]="true" [options]="industries" [(value)]="industry" />
+      <app-select [compact]="true" [placeholder]="'labels.agentType' | t" [clearable]="true" [options]="agentTypes" [(value)]="agentType" />
+      <app-select [compact]="true" [placeholder]="'labels.status' | t" [clearable]="true" [options]="statuses" [(value)]="status" />
+      <app-select [compact]="true" [placeholder]="'labels.sort' | t" [options]="sorts" [(value)]="sort" />
+    </div>
+  </header>
+  <!-- #endregion -->
+
+  <!-- #region Cards grid -->
+  <div class="grid">
+    @for (a of filtered(); track a.id) {
+      <article class="agent" tabindex="0" (click)="open(a.id)" (keydown.enter)="open(a.id)">
+        <div class="top">
+          <span class="ico" [style.color]="a.color"><app-icon [name]="a.icon" [size]="22" /></span>
+          <button type="button" class="more" aria-label="More options" (click)="$event.stopPropagation()"><app-icon name="more" [size]="16" /></button>
+        </div>
+        <h3>{{ a.name }}</h3>
+        <p class="muted">{{ a.description }}</p>
+        <div class="tags"><span class="chip">{{ a.tags[0] }}</span><span class="chip chip--purple">{{ a.tags[1] }}</span></div>
+        <footer>
+          <span class="calls"><app-icon name="phone" [size]="12" />{{ a.calls.toLocaleString('en-US') }}</span>
+          <app-status-badge [status]="a.status" />
+        </footer>
+      </article>
+    } @empty {
+      <p class="empty muted">{{ 'messages.noAgentsMatch' | t }}</p>
+    }
+  </div>
+  <!-- #endregion -->
+</section>

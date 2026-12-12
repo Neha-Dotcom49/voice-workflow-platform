@@ -1,0 +1,49 @@
+<div class="wrap">
+  <section class="card main">
+    <header>
+      <div><h2 class="card__title">Define Behavior</h2><p class="muted">Configure how your AI agent thinks and responds</p></div>
+      <div class="tabs">
+        @for (m of modes; track m) { <button [class.is-active]="mode() === m" (click)="mode.set(m)">{{ m }}</button> }
+      </div>
+    </header>
+
+    @if (mode() === 'Simple Mode') {
+      <!-- #region Simple mode -->
+      <div class="blk"><h3>Agent Tone</h3>
+        <div class="pills">@for (t of tones; track t) { <button type="button" class="pillbtn" [class.on]="tone() === t" (click)="tone.set(t)">{{ t }}</button> }</div></div>
+      <div class="blk"><h3>AI Personality</h3>
+        <div class="pills">@for (p of personalities; track p) { <button type="button" class="pillbtn" [class.on]="personality() === p" (click)="personality.set(p)">{{ p }}</button> }</div></div>
+      <div class="blk"><h3>Customer Handling Rules</h3>
+        <div class="rules">
+          @for (r of rules; track r; let i = $index) {
+            <label class="rule"><span>{{ r }}</span><app-toggle [checked]="ruleState()[i]" (checkedChange)="setRule(i, $event)" /></label>
+          }
+        </div></div>
+      <!-- #endregion -->
+    } @else {
+      <!-- #region Advanced prompt -->
+      <div class="blk"><h3>AI Instructions</h3>
+        <textarea class="textarea big" [value]="instructions()" (input)="instructions.set($any($event.target).value)" aria-label="AI instructions"></textarea></div>
+      <!-- #endregion -->
+    }
+    <app-step-actions (back)="back.emit()" (next)="next.emit()" />
+  </section>
+
+  <!-- #region Side panel -->
+  <aside class="card side">
+    @if (mode() === 'Simple Mode') {
+      <h2 class="card__title"><app-icon name="sparkles" [size]="12" /> AI Configuration Summary</h2>
+      <div class="sum">
+        <div><small>Tone</small><b>{{ tone() }}</b></div><div><small>Personality</small><b>{{ personality() }}</b></div>
+        <div><small>Languages</small><b>English + Hindi</b></div><div><small>Response Style</small><b>Short & Natural</b></div>
+      </div>
+      <h2 class="card__title cap">Enabled Capabilities</h2>
+      @for (c of capabilities; track c) { <div class="cap-i"><app-icon name="checkCircle" [size]="13" />{{ c }}</div> }
+    } @else {
+      <h2 class="card__title"><app-icon name="sparkles" [size]="12" /> AI Suggestions</h2>
+      <div class="sug">@for (s of suggestions; track s) { <p>{{ s }}</p> }</div>
+      <div class="scores"><div><b>94</b><small>Prompt Quality</small></div><div><b>High</b><small>Clarity Index</small></div><div><b>Pro</b><small>Tone Score</small></div></div>
+    }
+  </aside>
+  <!-- #endregion -->
+</div>

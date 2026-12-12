@@ -1,0 +1,17 @@
+<ol class="st">
+  @for (s of steps(); track s.title; let i = $index) {
+    <li [class.is-current]="i === current()" [class.is-done]="i < current()">
+      <button type="button" [disabled]="i > current()" (click)="go.emit(i)">
+        @if (i < current()) { <app-icon class="ok" name="check" [size]="18" [stroke]="3" /> }
+        <span>
+          <small>{{ (i < current() ? 'wizard.completed' : i === current() ? 'wizard.current' : 'wizard.step') | t: { no: i + 1 } }}</small>
+          <b>{{ s.title | t }}</b>
+          <em>{{ s.sub | t }}</em>
+        </span>
+        @if (i === current()) {
+          <span class="dots">@for (d of steps(); track $index) { <i [class.on]="$index === i"></i> }</span>
+        }
+      </button>
+    </li>
+  }
+</ol>

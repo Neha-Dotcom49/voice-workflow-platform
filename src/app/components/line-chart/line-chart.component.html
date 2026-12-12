@@ -1,0 +1,14 @@
+<svg [attr.viewBox]="'0 0 ' + W + ' ' + H" preserveAspectRatio="none" role="img" aria-label="Line chart">
+  <defs>
+    <linearGradient id="areaG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d9d9de" /><stop offset="1" stop-color="#f4f4f5" stop-opacity=".2" /></linearGradient>
+  </defs>
+  @for (g of grid(); track g.y) {
+    <line [attr.x1]="L" [attr.x2]="W - R" [attr.y1]="g.y" [attr.y2]="g.y" stroke="#ececef" />
+    <text [attr.x]="L - 6" [attr.y]="g.y + 3" text-anchor="end" class="t">{{ g.label }}</text>
+  }
+  <path [attr.d]="area()" fill="url(#areaG)" />
+  <path [attr.d]="line(0)" fill="none" stroke="#c9c9d0" stroke-width="1.5" />
+  <path [attr.d]="line(1)" fill="none" stroke="#3b8cf0" stroke-width="2" />
+  @for (p of points(1); track $index) { <circle [attr.cx]="p[0]" [attr.cy]="p[1]" r="3.5" fill="#fff" stroke="#3b8cf0" stroke-width="1.5" /> }
+  @for (p of points(0); track $index) { <text [attr.x]="p[0]" [attr.y]="H - 6" text-anchor="middle" class="t">{{ labels()[$index] }}</text> }
+</svg>

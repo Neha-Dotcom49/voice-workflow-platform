@@ -1,0 +1,27 @@
+.dz {
+  border: 1.5px dashed #cfcfe0;
+  border-radius: 10px;
+  background: #fafaff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 28px 12px;
+  text-align: center;
+  cursor: pointer;
+  min-height: 120px;
+  color: #e9a21b;
+}
+.dz.is-over {
+  background: var(--c-primary-soft);
+  border-color: var(--c-primary);
+}
+p {
+  font-size: 11px;
+  color: var(--c-text);
+}
+small {
+  font-size: 9px;
+  letter-spacing: 0.06em;
+}

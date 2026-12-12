@@ -1,0 +1,39 @@
+.sc {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sc__label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.sc__value {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+.sc__delta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: var(--c-green-soft);
+  color: #12803a;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-weight: 600;
+  font-size: 11px;
+}
+.pill--down {
+  background: var(--c-red-soft);
+  color: var(--c-red);
+}

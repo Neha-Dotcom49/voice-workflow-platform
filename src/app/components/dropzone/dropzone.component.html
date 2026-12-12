@@ -1,0 +1,8 @@
+<div class="dz" [class.is-over]="over()" role="button" tabindex="0" (click)="fileInput().nativeElement.click()"
+  (keydown.enter)="fileInput().nativeElement.click()"
+  (dragover)="$event.preventDefault(); over.set(true)" (dragleave)="over.set(false)" (drop)="onDrop($event)">
+  <app-icon name="folder" [size]="30" />
+  <p><b>Drop Files Here Or Click To <span class="link">Upload</span></b></p>
+  <small class="muted">{{ hint() }}</small>
+  <input #picker type="file" hidden [accept]="accept()" [multiple]="multiple()" (change)="onPick($event)" />
+</div>

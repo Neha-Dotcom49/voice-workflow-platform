@@ -1,0 +1,7 @@
+@if (svc.toast(); as t) {
+  <div class="toast" role="status">
+    <span class="ico"><app-icon name="check" [size]="16" [stroke]="3" /></span>
+    <div><b>{{ t.title }}</b><p>{{ t.message }}</p></div>
+    <button type="button" aria-label="Dismiss" (click)="svc.dismiss()"><app-icon name="x" [size]="14" /></button>
+  </div>
+}

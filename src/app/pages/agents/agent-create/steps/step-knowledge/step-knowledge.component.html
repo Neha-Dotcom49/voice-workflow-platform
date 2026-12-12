@@ -1,0 +1,69 @@
+<div class="wrap">
+  <section class="card main">
+    <header>
+      <div><h2 class="card__title">Train AI Knowledge</h2><p class="muted">Upload documents to build your agent's knowledge base</p></div>
+      <div class="hdr-r">
+        <div class="tabs">@for (m of modes; track m) { <button [class.is-active]="mode() === m" (click)="mode.set(m)">{{ m }}</button> }</div>
+        <button type="button" class="btn btn--sm btn--primary-ghost" (click)="showKb.set(true)"><app-icon name="file" [size]="12" />Select Existing Knowledge</button>
+      </div>
+    </header>
+
+    @if (mode() === 'Files') {
+      <!-- #region Files -->
+      <h3>Upload Files</h3>
+      <app-dropzone (filesSelected)="addFiles($event)" />
+      <h3 class="sp">Uploaded Files</h3>
+      <ul class="files">
+        @for (f of files(); track f.name; let i = $index) {
+          <li><app-icon name="file" [size]="22" /><div><b>{{ f.name }}</b><small class="muted">{{ f.size }}</small></div>
+            <button type="button" class="del" [attr.aria-label]="'Remove ' + f.name" (click)="removeFile(i)"><app-icon name="trash" [size]="14" /></button></li>
+        } @empty { <li class="muted">No files uploaded yet.</li> }
+      </ul>
+      <!-- #endregion -->
+    } @else {
+      <!-- #region Website -->
+      <h3>Website</h3>
+      <div class="urlrow">
+        <input class="input" placeholder="Enter Website URL" [value]="url()" (input)="url.set($any($event.target).value)" aria-label="Website URL" />
+        <button class="btn btn--dark" (click)="fetchLinks()">Fetch Links</button>
+      </div>
+      <h3 class="sp">URLs</h3>
+      <ul class="urls">
+        @for (u of urls(); track u; let i = $index) {
+          <li><input class="input" [value]="u" readonly [attr.aria-label]="'URL ' + (i + 1)" /><button type="button" class="del red" [attr.aria-label]="'Remove URL ' + (i + 1)" (click)="removeUrl(i)"><app-icon name="trash" [size]="14" /></button></li>
+        }
+      </ul>
+      <!-- #endregion -->
+    }
+    <app-step-actions (back)="back.emit()" (next)="next.emit()" />
+  </section>
+
+  <!-- #region Training status -->
+  <aside class="card side">
+    <h2 class="card__title"><app-icon name="sparkles" [size]="12" /> AI Training Status</h2>
+    <ul class="status">
+      @for (s of status; track s; let i = $index) {
+        <li [class]="i < 2 ? 'done' : i === 2 ? 'run' : 'wait'"><span class="dot">@if (i < 2) { <app-icon name="check" [size]="10" [stroke]="3" /> }</span>{{ s }}</li>
+      }
+    </ul>
+  </aside>
+  <!-- #endregion -->
+</div>
+
+<!-- #region Select existing knowledge modal -->
+@if (showKb()) {
+  <app-modal title="SELECT EXISTING KNOWLEDGE" [width]="420" (closed)="showKb.set(false)" (confirmed)="saveKb()">
+    <div class="tabs full">@for (t of kbTabs; track t) { <button [class.is-active]="kbTab() === t" (click)="kbTab.set(t)">{{ t }}</button> }</div>
+    <label class="search"><app-icon name="search" [size]="14" /><input placeholder="Search" aria-label="Search knowledge" /></label>
+    <ul class="kb">
+      @for (c of kbItems(); track c.name) {
+        <li (click)="toggleKb(c.name)">
+          <input type="checkbox" [checked]="kbSel().has(c.name)" (click)="$event.stopPropagation()" (change)="toggleKb(c.name)" [attr.aria-label]="c.name" />
+          <app-icon [name]="kbTab() === 'Collections' ? 'folder' : kbTab() === 'Documents' ? 'file' : 'globe'" [size]="26" />
+          <div><b>{{ c.name }}</b><small class="muted">{{ c.docs }} Documents</small></div><time class="muted">{{ c.age }}</time>
+        </li>
+      }
+    </ul>
+  </app-modal>
+}
+<!-- #endregion -->

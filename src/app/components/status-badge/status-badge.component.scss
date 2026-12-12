@@ -1,0 +1,27 @@
+.b {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  padding: 5px 10px;
+  border-radius: 4px;
+  background: #e3e3e6;
+  color: #555;
+}
+.b i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #999;
+  display: none;
+}
+.b--ok {
+  background: var(--c-green-soft);
+  color: #12803a;
+}
+.b--ok i {
+  display: block;
+  background: var(--c-green);
+}

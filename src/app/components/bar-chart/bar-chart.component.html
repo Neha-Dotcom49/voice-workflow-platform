@@ -1,0 +1,10 @@
+<svg [attr.viewBox]="'0 0 ' + W + ' ' + H" preserveAspectRatio="none" role="img" aria-label="Bar chart">
+  @for (g of grid(); track g.y) {
+    <line [attr.x1]="L" [attr.x2]="W - 6" [attr.y1]="g.y" [attr.y2]="g.y" stroke="#ececef" />
+    <text [attr.x]="L - 6" [attr.y]="g.y + 3" text-anchor="end" class="t">{{ g.v }}</text>
+  }
+  @for (b of bars(); track b.label) {
+    <rect [attr.x]="b.x" [attr.y]="b.y" [attr.width]="b.w" [attr.height]="b.h" rx="2" fill="#6d54ec" />
+    <text [attr.x]="b.x + b.w / 2" [attr.y]="H - 6" text-anchor="middle" class="t">{{ b.label }}</text>
+  }
+</svg>

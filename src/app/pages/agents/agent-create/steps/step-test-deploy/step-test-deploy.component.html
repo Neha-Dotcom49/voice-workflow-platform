@@ -1,0 +1,95 @@
+@switch (stage()) {
+  @case ('import') {
+    <!-- #region 1 · Import contacts -->
+    <div class="split">
+      <div class="art"><app-icon name="upload" [size]="90" /><p class="muted">Import your contact list to test the AI agent before going live.</p></div>
+      <section class="card box">
+        <h2 class="card__title">Test AI Agent</h2><p class="muted">Simulate conversations and test your agent's responses in different scenarios.</p>
+        <h3>Upload Files</h3>
+        <app-dropzone [multiple]="false" accept=".csv,.xlsx,.txt" (filesSelected)="onFile($event)" />
+        @if (file(); as f) {
+          <div class="ok"><app-icon name="file" [size]="26" /><div><b>{{ f.name }}</b><small class="muted">48 records · 5 fields</small></div>
+            <span class="imp"><app-icon name="checkCircle" [size]="13" />Imported successfully</span>
+            <button type="button" class="x" aria-label="Remove file" (click)="file.set(null)"><app-icon name="x" [size]="16" /></button></div>
+        }
+        <app-step-actions [nextDisabled]="!file()" (back)="back.emit()" (next)="stage.set('leads')" />
+      </section>
+    </div>
+    <!-- #endregion -->
+  }
+  @case ('leads') {
+    <!-- #region 2 · Lead preview -->
+    <section class="card box wide">
+      <header class="lh"><b class="card__title">Lead Preview</b><span class="count">48 records</span>
+        <label class="search"><app-icon name="search" [size]="13" /><input placeholder="Search Contact" [value]="q()" (input)="q.set($any($event.target).value)" aria-label="Search contacts" /></label>
+        <button class="btn btn--sm"><app-icon name="filter" [size]="12" />Filter</button></header>
+      <div class="table-wrap"><table class="tbl">
+        <thead><tr><th><input type="checkbox" aria-label="Select all" [checked]="allChecked()" (change)="toggleAll()" /></th><th>Name</th><th>Mail ID</th><th>Phone Number</th><th>Location</th><th>Created date</th><th>Lead Status</th></tr></thead>
+        <tbody>@for (l of leads(); track l.email) {
+          <tr><td><input type="checkbox" [checked]="sel().has(l.email)" (change)="toggle(l.email)" [attr.aria-label]="'Select ' + l.name" /></td>
+            <td class="nm"><span class="avatar" [style.background]="l.color">{{ l.initials }}</span>{{ l.name }}</td>
+            <td><app-icon name="mail" [size]="12" /> {{ l.email }}</td><td>{{ l.phone }}</td><td>{{ l.location }}</td><td>{{ l.date }}</td>
+            <td><span class="hot"><app-icon name="flame" [size]="11" />{{ l.status }}</span></td></tr>
+        }</tbody></table></div>
+      <app-step-actions nextLabel="buttons.startTestCall" (back)="stage.set('import')" (next)="startCall()" />
+    </section>
+    <!-- #endregion -->
+  }
+  @case ('call') {
+    <!-- #region 3 · Live call -->
+    <div class="callgrid">
+      <div class="phone"><span class="big">SL</span>
+        <div class="ctrls">
+          <button aria-label="Pause"><app-icon name="pause" [size]="16" /></button><button aria-label="Mute"><app-icon name="micOff" [size]="16" /></button>
+          <button aria-label="Skip"><app-icon name="skip" [size]="16" /></button><button class="end" aria-label="End call" (click)="endCall()"><app-icon name="phoneOff" [size]="16" /></button></div></div>
+      <section class="card box tr">
+        <header class="lh"><span class="avatar" style="background:#6a5acd">NP</span><div><b>Neha Patil</b><small class="muted"> +91 8668262766</small></div>
+          <span class="tag g">High Intent</span><span class="tag o"><app-icon name="flame" [size]="10" />Hot</span></header>
+        <h3>LIVE TRANSCRIPT <span class="stream">● Streaming</span></h3>
+        <div class="msgs" aria-live="polite">
+          @for (m of shown(); track $index) {
+            <div class="msg"><small class="muted">{{ m.time }}</small><div><b><app-icon [name]="m.who === 'Agent' ? 'bot' : 'user'" [size]="12" /> {{ m.who }}</b><p>{{ m.text }}</p></div></div>
+          }
+        </div>
+        <app-step-actions nextLabel="buttons.endCallAndViewReport" (back)="stage.set('leads')" (next)="endCall()" />
+      </section>
+    </div>
+    <!-- #endregion -->
+  }
+  @case ('report') {
+    <!-- #region 4 · Test report -->
+    <section class="card box wide">
+      <header class="lh"><span class="avatar" style="background:#6a5acd">SL</span><div><b>Rahul Sharma — Test Call Report</b><small class="muted"> Completed 12:05:42</small></div>
+        <span class="tag g">Call success</span><button class="btn btn--sm"><app-icon name="download" [size]="12" />Export</button></header>
+      <div class="rgrid">
+        <div class="left">
+          <div class="kpi4">@for (k of kpis; track k.l) { <div><b>{{ k.v }}</b><small>{{ k.l }}</small></div> }</div>
+          <div class="two">
+            <div class="panel"><h3>CONVERSATION QUALITY</h3>@for (q of quality; track q.label) { <p class="qr"><span>{{ q.label }}</span><b>{{ q.value }}%</b></p><div class="progress"><i [style.width.%]="q.value"></i></div> }</div>
+            <div class="panel"><h3>WORKFLOW EXECUTION TRACE</h3>@for (w of trace; track $index) { <p class="tr2"><app-icon name="checkCircle" [size]="13" />{{ w.label }}<em>{{ w.time }}</em></p> }</div>
+          </div>
+          <div class="panel"><h3>CONVERSATION SUMMARY</h3><p class="sumtxt">The AI agent successfully engaged Rahul Sharma in a natural conversation about premium 3 BHK properties in Baner. The customer confirmed a budget of ₹2 Crores and showed strong purchase intent. The agent correctly routed to the luxury recommendation branch, recommended a suitable property within budget, and successfully booked a site visit for Saturday, May 23. CRM lead was auto-created and WhatsApp confirmation was dispatched.</p></div>
+        </div>
+        <div class="panel acts"><h3>ACTION COMPLETED</h3>
+          @for (a of actions; track a.title) { <div class="act"><span [style.color]="a.color"><app-icon [name]="a.icon" [size]="16" /></span><div><b>{{ a.title }}</b><small class="muted">{{ a.text }}</small></div><app-icon class="gok" name="checkCircle" [size]="16" /></div> }</div>
+      </div>
+      <app-step-actions nextLabel="buttons.deployAgent" (back)="stage.set('call')" (next)="showDeploy.set(true)"><button class="btn" (click)="startCall()">{{ 'buttons.retest' | t }}</button></app-step-actions>
+    </section>
+    <!-- #endregion -->
+  }
+}
+
+<!-- #region Compliance & privacy modal -->
+@if (showDeploy()) {
+  <app-modal title="Compliance & privacy settings" [width]="480" confirmLabel="buttons.deployAgent" cancelLabel="buttons.back" (closed)="showDeploy.set(false)" (confirmed)="confirmDeploy()">
+    <h3 class="mh">Conversation Compliance</h3>
+    <div class="cp"><div class="cr"><b>AI Disclosure</b><app-toggle [(checked)]="aiDisclosure" /></div><p class="muted">Announce AI identity at the start of every call</p></div>
+    <div class="cp"><b>Recording Disclosure Script</b><p class="muted">Script read to customer before recording begins...</p>
+      <div class="script">This call may be recorded for quality and compliance purposes. By continuing, you consent to recording.</div></div>
+    <div class="cp"><div class="cr"><b>Restricted Topics</b><app-toggle [(checked)]="restricted" /></div><p class="muted">Topics the agent must not engage with</p>
+      <div class="chips">@for (t of topics(); track t) { <span class="chip chip--purple">{{ t }}</span> }<button class="chip add" (click)="addTopic()">+ Add topic</button></div></div>
+    <div class="cp"><b>Restricted Phrases</b><p class="muted">Exact phrases blocked from agent responses</p>
+      <div class="chips"><span class="chip chip--purple">Guaranteed returns</span><span class="chip chip--purple">No risk</span><button class="chip add">+ Add phrase</button></div></div>
+  </app-modal>
+}
+<!-- #endregion -->

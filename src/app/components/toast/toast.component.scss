@@ -1,0 +1,45 @@
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 200;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: #fff;
+  border-radius: 14px;
+  padding: 12px 14px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  min-width: 280px;
+  max-width: 90vw;
+}
+.ico {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--c-green);
+  color: #fff;
+  display: grid;
+  place-items: center;
+}
+b {
+  font-size: 12px;
+}
+p {
+  font-size: 10px;
+  color: var(--c-muted);
+}
+button {
+  margin-left: auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--c-bg);
+  display: grid;
+  place-items: center;
+}
+@media (max-width: 768px) {
+  .toast {
+    bottom: 76px;
+  }
+}

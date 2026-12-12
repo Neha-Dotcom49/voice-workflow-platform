@@ -1,0 +1,8 @@
+<div class="ring" [style.width.px]="size()" [style.height.px]="size()">
+  <svg viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="42" fill="none" stroke="#eceaf1" [attr.stroke-width]="thick()" />
+    <circle cx="50" cy="50" r="42" fill="none" [attr.stroke]="color()" [attr.stroke-width]="thick()" stroke-linecap="round"
+      [attr.stroke-dasharray]="dash()" transform="rotate(-90 50 50)" />
+  </svg>
+  <div class="ring__txt"><strong>{{ score() }}</strong><span>{{ label() }}</span></div>
+</div>

@@ -1,0 +1,50 @@
+.wrap {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 20px;
+  align-items: start;
+}
+.art {
+  background: #f4f4f5;
+  border-radius: 12px;
+  min-height: 380px;
+  display: grid;
+  place-items: center;
+  padding: 30px;
+}
+.cfg {
+  padding: 16px 18px;
+}
+.sub {
+  font-size: 10px;
+  margin: 2px 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--c-border);
+}
+.group {
+  background: var(--c-field);
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.group .input,
+.group .textarea {
+  background: #fff;
+}
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+@media (max-width: 900px) {
+  .wrap {
+    grid-template-columns: 1fr;
+  }
+  .art {
+    min-height: 220px;
+  }
+  .two {
+    grid-template-columns: 1fr;
+  }
+}

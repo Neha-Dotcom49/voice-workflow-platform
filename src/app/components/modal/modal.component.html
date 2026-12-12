@@ -1,0 +1,14 @@
+<div class="backdrop" (click)="closed.emit()">
+  <section class="modal" [style.max-width.px]="width()" role="dialog" aria-modal="true" [attr.aria-label]="title()" (click)="$event.stopPropagation()">
+    <header>
+      <app-icon name="list" [size]="18" />
+      <h3>{{ title() }}</h3>
+      <button type="button" class="close" aria-label="Close" (click)="closed.emit()"><app-icon name="x" [size]="16" /></button>
+    </header>
+    <div class="body"><ng-content /></div>
+    <footer>
+      <button type="button" class="btn btn--ghost" (click)="closed.emit()">{{ cancelLabel() | t }}</button>
+      <button type="button" class="btn btn--dark" [disabled]="confirmDisabled()" (click)="confirmed.emit()">{{ confirmLabel() | t }}</button>
+    </footer>
+  </section>
+</div>

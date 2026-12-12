@@ -1,0 +1,10 @@
+<article class="card sc">
+  <div class="sc__label"><app-icon [name]="stat().icon" [size]="14" />{{ stat().label }}</div>
+  <div class="sc__value">{{ stat().value }}</div>
+  <div class="sc__delta">
+    <span class="pill" [class.pill--down]="stat().trend === 'down'">
+      <app-icon [name]="stat().trend === 'up' ? 'arrowUp' : 'arrowDown'" [size]="10" [stroke]="3" />{{ stat().delta }}
+    </span>
+    <span class="muted">vs Last Month</span>
+  </div>
+</article>

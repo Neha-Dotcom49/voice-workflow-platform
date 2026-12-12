@@ -1,0 +1,138 @@
+.wrap {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 14px;
+  align-items: start;
+}
+.main {
+  padding: 14px 16px;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+header p {
+  font-size: 10px;
+}
+.blk {
+  background: var(--c-field);
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+.blk h3 {
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pillbtn {
+  background: #fff;
+  border: 1px solid var(--c-border);
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-size: 10px;
+}
+.pillbtn.on {
+  background: var(--c-primary);
+  border-color: var(--c-primary);
+  color: #fff;
+}
+.rules {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 30px;
+}
+.rule {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+}
+.big {
+  min-height: 280px;
+  background: #fff;
+}
+.side {
+  padding: 14px;
+}
+.sum {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0;
+}
+.sum div {
+  background: #fff;
+  border: 1px solid var(--c-border);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.sum small {
+  display: block;
+  font-size: 9px;
+  color: var(--c-muted);
+}
+.sum b {
+  font-size: 11px;
+}
+.cap {
+  margin-top: 14px;
+}
+.cap-i {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  border: 1px solid var(--c-border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-top: 8px;
+  font-size: 10px;
+}
+.sug {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0;
+}
+.sug p {
+  background: #f7f3ff;
+  border-radius: 6px;
+  padding: 10px;
+  font-size: 10px;
+}
+.scores {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.scores div {
+  border: 1px solid var(--c-border);
+  border-radius: 8px;
+  padding: 8px;
+  text-align: center;
+}
+.scores b {
+  display: block;
+  font-size: 13px;
+}
+.scores small {
+  font-size: 8px;
+  color: var(--c-muted);
+}
+@media (max-width: 1000px) {
+  .wrap {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .rules {
+    grid-template-columns: 1fr;
+  }
+}

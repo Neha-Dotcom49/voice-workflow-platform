@@ -1,0 +1,5 @@
+<div class="sa">
+  <ng-content />
+  @if (showBack()) { <button type="button" class="btn" (click)="back.emit()">{{ 'buttons.back' | t }}</button> }
+  <button type="button" class="btn btn--dark" [disabled]="nextDisabled()" (click)="next.emit()">{{ nextLabel() | t }}</button>
+</div>

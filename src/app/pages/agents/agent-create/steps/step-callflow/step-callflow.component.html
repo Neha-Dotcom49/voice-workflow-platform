@@ -1,0 +1,62 @@
+@if (mode() === 'choose') {
+  <!-- #region Choose how to build -->
+  <section class="card choose">
+    <h2 class="card__title">Generate AI Sales Workflow</h2>
+    <p class="muted">Our AI analyzes your business goals and uploaded documents to auto-generate a workflow.</p>
+    <div class="opts">
+      <article class="opt rec"><span class="ribbon">AI Recommended</span><app-icon name="bot" [size]="40" /><b>Generate with AI</b><p class="muted">Analyzes your documents and auto-builds an optimized workflow in seconds.</p><button class="btn btn--dark" (click)="mode.set('canvas')">Generate workflow</button></article>
+      <article class="opt"><app-icon name="sparkles" [size]="40" /><b>Start from Scratch</b><p class="muted">Open an empty canvas and build your workflow block by block.</p><button class="btn" (click)="startScratch()">Start Building</button></article>
+    </div>
+    <div class="kbready"><app-icon name="folder" [size]="34" /><div><b>Knowledge base ready</b><p class="muted">property_brochure.pdf · pricing_sheet.xlsx · amenities.docx · faq.pdf</p></div></div>
+  </section>
+  <!-- #endregion -->
+} @else {
+  <!-- #region Canvas -->
+  <section class="card canvas">
+    <aside class="lib">
+      <h3>NODE LIBRARY</h3>
+      <label class="search"><app-icon name="search" [size]="12" /><input placeholder="Search agents..." aria-label="Search nodes" /></label>
+      @for (g of library; track g.group) {
+        <h4>{{ g.group }}</h4>
+        @for (n of g.items; track n.title) {
+          <button type="button" class="libitem" (click)="addNode(n)"><app-icon [name]="n.icon" [size]="12" />{{ n.title }}</button>
+        }
+      }
+    </aside>
+    <div class="flow">
+      @for (n of nodes(); track n.id; let i = $index) {
+        <button type="button" class="node" (click)="edit(n)">
+          <header><app-icon [name]="n.icon" [size]="13" />{{ n.title }}</header>
+          <div class="nb"><b>{{ n.subtitle }}</b></div>
+        </button>
+        @if (i < nodes().length - 1) { <span class="line"></span> }
+      }
+    </div>
+  </section>
+  <app-step-actions (back)="mode.set('choose')" nextLabel="buttons.testAgent" (next)="next.emit()" />
+  <!-- #endregion -->
+}
+
+<!-- #region Node configuration modal -->
+@if (editing(); as n) {
+  <app-modal [title]="modalTitle(n)" (closed)="editing.set(null)" (confirmed)="save()">
+    @switch (n.type) {
+      @case ('condition') {
+        <label class="label">Variable</label><app-select placeholder="Select variable" [options]="variables" [(value)]="variable" />
+        <label class="label mt">Operator</label><app-select placeholder="Select operator" [options]="operators" [(value)]="operator" />
+        <label class="label mt">Value</label><input class="input" placeholder="Enter Value" [value]="condValue()" (input)="condValue.set($any($event.target).value)" />
+        <label class="label mt">TRUE Branch Label</label><input class="input" placeholder="Enter Flow" />
+        <label class="label mt">FALSE Branch Label</label><input class="input" value="Standard Flow" />
+      }
+      @case ('record') {
+        <label class="label">Record Type</label><app-select placeholder="Select record type" [options]="recordTypes" [(value)]="recordType" />
+        <label class="label mt">CRM Selection</label><app-select placeholder="Select CRM" [options]="crms" [(value)]="crm" />
+      }
+      @default {
+        <label class="label">Node Name</label><input class="input" [value]="nodeName()" (input)="nodeName.set($any($event.target).value)" placeholder="Enter node name" />
+        <label class="label mt">AI Instructions</label><textarea class="textarea" [value]="nodeText()" (input)="nodeText.set($any($event.target).value)" placeholder="Describe what the agent should do at this step"></textarea>
+      }
+    }
+  </app-modal>
+}
+<!-- #endregion -->

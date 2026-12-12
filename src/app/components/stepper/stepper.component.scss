@@ -1,0 +1,73 @@
+.st {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  background: #fff;
+  border-bottom: 1px solid var(--c-border);
+  overflow-x: auto;
+}
+li {
+  flex: 1;
+  min-width: 150px;
+  border-bottom: 2px solid transparent;
+}
+li.is-current {
+  border-color: var(--c-dark);
+}
+button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  text-align: left;
+  position: relative;
+}
+button:disabled {
+  cursor: default;
+}
+span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+small {
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  color: var(--c-muted);
+}
+li.is-current small {
+  color: var(--c-primary);
+}
+li.is-done small {
+  color: var(--c-green);
+}
+b {
+  font-size: 11px;
+  font-weight: 600;
+}
+em {
+  font-size: 10px;
+  font-style: normal;
+  color: var(--c-muted);
+}
+.ok {
+  color: var(--c-green);
+}
+.dots {
+  position: absolute;
+  right: 10px;
+  bottom: 6px;
+  flex-direction: row;
+  gap: 2px;
+}
+.dots i {
+  width: 6px;
+  height: 6px;
+  border: 1px solid #888;
+  display: block;
+}
+.dots i.on {
+  background: #111;
+}

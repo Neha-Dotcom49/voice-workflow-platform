@@ -1,0 +1,75 @@
+<app-topbar title="Good Morning Neha 👋" subtitle="Monitor and manage transactions across all your cards." />
+
+<div class="dash">
+  <div class="dash__main">
+    <!-- #region Period tabs + KPI cards -->
+    <div class="tabs" role="tablist">
+      @for (p of periods; track p) {
+        <button role="tab" [class.is-active]="period() === p" [attr.aria-selected]="period() === p" (click)="period.set(p)">{{ p }}</button>
+      }
+    </div>
+    <section class="stats">
+      @for (s of stats(); track s.label) { <app-stat-card [stat]="s" /> }
+    </section>
+    <!-- #endregion -->
+
+    <!-- #region Charts -->
+    <section class="charts">
+      <article class="card chart">
+        <header>
+          <h2 class="card__title">Calls vs Conversions</h2>
+          <span class="legend"><i style="background:#3b8cf0"></i>Conversion <i style="background:#c9c9d0"></i>Calls</span>
+          <app-select class="sel" [compact]="true" [options]="['Monthly','Weekly']" [(value)]="callsRange" ariaLabel="Calls range" />
+        </header>
+        <app-line-chart [labels]="months" [series]="[callsSeries, conversionSeries]" />
+      </article>
+      <article class="card chart">
+        <header>
+          <h2 class="card__title">Campaign Performance</h2>
+          <app-select class="sel" [compact]="true" [options]="['Last week','Last month']" [(value)]="campaignRange" ariaLabel="Campaign range" />
+        </header>
+        <app-bar-chart [labels]="campaignLabels" [values]="campaignValues" />
+      </article>
+    </section>
+    <!-- #endregion -->
+
+    <!-- #region Live calls -->
+    <section class="card live">
+      <header>
+        <h2 class="card__title">Live Calls <span class="muted n">{{ liveCalls.length * 12 + 1 }} active conversations</span></h2>
+        <span class="streaming">Streaming live <i></i></span>
+      </header>
+      @for (c of liveCalls; track c.name) {
+        <div class="row">
+          <span class="avatar" [style.background]="c.color">{{ c.initials }}</span>
+          <div class="who"><b>{{ c.name }}</b><small class="muted">{{ c.agent }} · {{ c.duration }}</small></div>
+          <app-icon class="wf" name="waveform" [size]="18" />
+          <span class="conf" [class.conf--mid]="c.confidence < 80">{{ c.confidence }}%</span>
+          <div class="btns">
+            <button class="btn btn--sm">Listen</button><button class="btn btn--sm">Join</button><button class="btn btn--sm">End Call</button>
+          </div>
+        </div>
+      }
+    </section>
+    <!-- #endregion -->
+  </div>
+
+  <!-- #region Activity feed -->
+  <aside class="card activity">
+    <header>
+      <h2 class="card__title">Activity</h2>
+      <app-select class="sel" [compact]="true" [options]="['Today','Yesterday','This week']" [(value)]="activityRange" ariaLabel="Activity range" />
+    </header>
+    <div class="list">
+      @for (a of activity; track $index) {
+        <article class="item">
+          <span class="ico ico--{{ a.tone }}"><app-icon [name]="a.icon" [size]="14" /></span>
+          <div class="txt"><b>{{ a.title }}</b><p class="muted">{{ a.text }}</p></div>
+          <time class="muted">{{ a.time }}</time>
+          <div class="btns"><button class="btn btn--sm">View Details</button><button class="btn btn--sm">Open Transcript</button></div>
+        </article>
+      }
+    </div>
+  </aside>
+  <!-- #endregion -->
+</div>

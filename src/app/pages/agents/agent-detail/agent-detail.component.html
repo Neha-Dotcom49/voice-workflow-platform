@@ -1,0 +1,101 @@
+<app-topbar title="Agent Details" />
+
+@if (agent(); as a) {
+  <section class="card shell">
+    <!-- #region Header -->
+    <header class="head">
+      <div>
+        <h2>{{ a.name }}</h2>
+        <div class="meta"><app-status-badge [status]="a.status" /><span class="muted">{{ a.agentType === 'Sales Agent' ? 'Real Estate Sales Agent' : a.name }} · Last deployed 2h ago · Created by Sales Team</span></div>
+      </div>
+      <div class="acts">
+        <button class="btn btn--dark" (click)="testAgent()">{{ 'buttons.testAgent' | t }}</button>
+        <button class="btn more" aria-label="More"><app-icon name="more" [size]="16" /></button>
+      </div>
+    </header>
+    <nav class="tabs-row" role="tablist">
+      @for (t of tabs; track t.label) {
+        <button role="tab" [class.is-active]="tab() === t.label" (click)="tab.set(t.label)"><app-icon [name]="t.icon" [size]="13" />{{ t.label }}</button>
+      }
+    </nav>
+    <!-- #endregion -->
+
+    @if (tab() === 'Overview') {
+      <div class="ov">
+        <!-- #region AI performance analytics -->
+        <article class="box perf">
+          <h3 class="card__title">AI Performance Analytics</h3>
+          <div class="perf__body">
+            <div class="ringbox"><app-score-ring [score]="82" [size]="150" [thick]="9" /></div>
+            <ul class="metrics">
+              @for (m of metrics; track m.label) {
+                <li><span>{{ m.label }}</span><b>{{ m.value }}%</b><div class="bar"><i [style.width.%]="m.value"></i></div></li>
+              }
+            </ul>
+          </div>
+          <div class="si">
+            <div><h4 class="ok">STRENGTHS</h4>@for (s of strengths; track s) { <p><app-icon name="checkCircle" [size]="12" />{{ s }}</p> }</div>
+            <div><h4 class="warn">IMPROVEMENT AREAS</h4>@for (s of improvements; track s) { <p><app-icon name="alert" [size]="12" />{{ s }}</p> }</div>
+          </div>
+          <footer><span class="muted">Score updated 30 m ago</span><button class="link" (click)="showScore.set(true)">How AI Score is calculated? →</button></footer>
+        </article>
+        <!-- #endregion -->
+
+        <!-- #region KPI grid -->
+        <section class="kpis">
+          @for (k of kpis; track k.label) {
+            <div class="kpi"><span><app-icon [name]="k.icon" [size]="13" />{{ k.label }}</span><b>{{ k.value }}</b></div>
+          }
+          <div class="camp"><span class="muted">BEST PERFORMANCE CAMPAIGN</span>
+            <div class="cr"><app-icon name="trophy" [size]="26" /><b>Renewal Campaign</b></div>
+            <p><span>Total calls</span><b>1,100</b></p><p><span>Conversion Rate</span><b>27%</b></p></div>
+          <div class="camp"><span class="muted">LOWEST PERFORMING CAMPAIGN</span>
+            <div class="cr"><app-icon name="trophy" [size]="26" /><b>Healthcare Outreach</b></div>
+            <p><span>Total calls</span><b>2,800</b></p><p><span>Conversion Rate</span><b>12%</b></p></div>
+        </section>
+        <!-- #endregion -->
+
+        <!-- #region Live agent activity -->
+        <aside class="box live">
+          <h3 class="card__title">Live Agent Activity</h3>
+          @for (l of liveActivity; track $index) {
+            <div class="la"><app-icon [name]="l.icon" [size]="14" /><div><b>{{ l.title }}</b><p class="muted">{{ l.text }}</p></div></div>
+          }
+        </aside>
+        <!-- #endregion -->
+
+        <!-- #region Trends + funnel -->
+        <article class="box trends">
+          <header><h3 class="card__title">Performance Trends</h3><app-select class="w" [compact]="true" [options]="['weekly','monthly']" [(value)]="trendRange" ariaLabel="Trend range" /></header>
+          <app-line-chart [labels]="months" [series]="[[120,160,190,260,230,200,150],[100,130,150,210,190,160,120]]" />
+        </article>
+        <article class="box funnel">
+          <h3 class="card__title">Conversion Funnel <span class="muted">(Last 30 Days)</span></h3>
+          @for (f of funnel; track f.label) {
+            <div class="fr"><span>{{ f.label }}</span><div class="progress"><i [style.width.%]="f.pct"></i></div><b>{{ f.value.toLocaleString('en-US') }}</b></div>
+          }
+        </article>
+        <!-- #endregion -->
+      </div>
+    } @else {
+      <p class="placeholder muted">“{{ tab() }}” view is not part of this task's Figma scope.</p>
+    }
+  </section>
+
+  <!-- #region Score modal -->
+  @if (showScore()) {
+    <app-modal title="AI SCORE CALCULATION" [width]="440" confirmLabel="buttons.close" cancelLabel="buttons.dismiss" (closed)="showScore.set(false)" (confirmed)="showScore.set(false)">
+      <div class="sm-top"><app-score-ring [score]="82" [size]="90" [thick]="12" />
+        <div><b>AI AGENT HEALTH SCORE</b><p class="muted">The AI score is calculated using real conversation performance, workflow execution and business outcomes</p></div></div>
+      <div class="table-wrap">
+        <table class="st"><thead><tr><th>Score components</th><th>Weight</th><th>Score</th><th>Impact</th></tr></thead>
+          <tbody>@for (m of metrics; track m.label) {
+            <tr><td><span class="mi" [style.color]="m.color"><app-icon [name]="m.icon" [size]="14" /></span>{{ m.label }}</td><td>{{ m.weight }}%</td><td class="g">{{ m.value }}%</td><td class="g">{{ m.impact }}</td></tr>
+          }</tbody></table>
+      </div>
+    </app-modal>
+  }
+  <!-- #endregion -->
+} @else {
+  <section class="card shell nf"><p>{{ 'messages.agentNotFound' | t }}</p><a class="btn" routerLink="/agents">Back to agents</a></section>
+}

@@ -1,0 +1,32 @@
+<header class="tb">
+  <div class="tb__title">
+    <h1>{{ title() }}</h1>
+    @if (subtitle()) { <p class="muted">{{ subtitle() }}</p> }
+  </div>
+  <div class="tb__actions">
+    <button class="round" [attr.aria-label]="'layout.search' | t"><app-icon name="search" [size]="15" /></button>
+    <button class="round" [attr.aria-label]="'layout.notifications' | t"><app-icon name="bell" [size]="15" /></button>
+    <button class="round" [attr.aria-label]="'layout.add' | t"><app-icon name="plus" [size]="15" /></button>
+<button class="pill pill--copilot"><span class="dot"><app-icon name="sparkles" [size]="12" /></span><span class="hide-sm">{{ 'layout.copilot' | t }}</span></button>
+    <div class="user-menu">
+      <button type="button" class="pill" aria-haspopup="dialog" [attr.aria-expanded]="panelOpen()" (click)="togglePanel()">
+        <span class="ava">{{ initials }}</span><span class="hide-sm">{{ userName }}</span>
+      </button>
+
+      @if (panelOpen()) {
+        <div class="user-panel" role="dialog" aria-label="Account">
+          <div class="user-panel__user">
+            <span class="user-panel__ava">{{ initials }}</span>
+            <div>
+              <b>{{ userName }}</b>
+              <small>{{ email() }}</small>
+            </div>
+          </div>
+          <button type="button" class="user-panel__btn" (click)="logout()">
+            <app-icon name="logout" [size]="15" />{{ 'layout.logout' | t }}
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+</header>
